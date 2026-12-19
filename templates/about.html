@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CARMODIFY - Car Modification Studio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--orange:#ff9a1f;--fire:#ff4a1c;--blue:#1fa8ff;--navy:#050a24;--navy2:#0a1240}
+  html{scroll-behavior:smooth}
+  body{font-family:'Oswald',sans-serif;background:var(--navy);color:#fff;overflow-x:hidden}
+  .orange{color:var(--orange)}
+  .btn-fire{background:linear-gradient(90deg,var(--orange),var(--fire));color:#fff;border:0;border-radius:4px;
+    font-weight:600;letter-spacing:1px;padding:.8rem 2rem;text-transform:uppercase;transition:.3s;
+    box-shadow:0 0 20px rgba(255,120,30,.45)}
+  .btn-fire:hover{color:#fff;transform:translateY(-4px) scale(1.04);box-shadow:0 0 35px rgba(255,120,30,.8)}
+
+  /* Navbar */
+  .navbar{background:rgba(5,10,36,.85)!important;backdrop-filter:blur(10px);border-bottom:2px solid var(--orange)}
+  .navbar-brand{font-family:'Teko',sans-serif;font-size:1.9rem;font-weight:700;letter-spacing:1px}
+  .nav-link{text-transform:uppercase;letter-spacing:1px;font-size:.95rem}
+  .nav-link:hover{color:var(--orange)!important}
+
+  /* Hero */
+  .hero{min-height:100vh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;
+    background:radial-gradient(circle at 20% 25%,rgba(255,74,28,.35),transparent 40%),
+               radial-gradient(circle at 80% 25%,rgba(31,168,255,.35),transparent 40%),
+               linear-gradient(180deg,#0a0a14 0%,#050a24 55%,#0a1240 100%);overflow:hidden;padding-top:90px}
+  .spark{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px 3px var(--orange);
+    animation:rise 4s linear infinite;opacity:0}
+  @keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}100%{transform:translateY(-320px) translateX(30px) scale(.2);opacity:0}}
+  .car-wrap{perspective:1200px;text-align:center;margin-top:1rem}
+  .car-svg{width:min(780px,92%);transition:transform .15s ease-out;filter:drop-shadow(0 30px 30px rgba(0,0,0,.7));
+    animation:hover 4s ease-in-out infinite}
+  @keyframes hover{0%,100%{translate:0 0}50%{translate:0 -10px}}
+  .reflection{height:50px;background:linear-gradient(180deg,rgba(255,120,30,.25),transparent);filter:blur(10px);margin:-5px auto 0;width:70%}
+  .title{font-family:'Teko',sans-serif;font-weight:700;font-size:clamp(4rem,14vw,10rem);line-height:.9;text-align:center;margin:0;letter-spacing:2px}
+  .title .car{color:var(--orange);text-shadow:0 0 30px rgba(255,150,30,.6)}
+  .title .mod{color:#fff;text-shadow:0 0 30px rgba(255,255,255,.35)}
+  .lines{width:min(620px,85%);margin:.5rem auto 0;border-top:2px solid var(--orange);border-bottom:2px solid #fff;height:7px}
+  .tagline{text-align:center;letter-spacing:6px;text-transform:uppercase;color:#cfd6ff;margin:1rem 0 2.5rem;font-size:.95rem}
+
+  /* Services */
+  section{padding:90px 0}
+  .sec-head{font-family:'Teko',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;text-transform:uppercase;
+    text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:8px}
+  .svc{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.01));border:1px solid rgba(255,154,31,.35);
+    border-radius:12px;padding:1.6rem 1rem;text-align:center;height:100%;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s}
+  .svc:hover{box-shadow:0 20px 40px rgba(255,120,30,.25);border-color:var(--orange)}
+  .svc i{font-size:2.6rem;display:inline-block;transform:translateZ(50px);
+    background:linear-gradient(135deg,var(--orange),var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .svc h5{margin:.8rem 0 0;text-transform:uppercase;color:#ffc477;letter-spacing:1px;transform:translateZ(30px);font-size:1.05rem}
+  .tilt-wrap{perspective:1000px}
+
+  /* Gallery */
+  .gallery{background:var(--navy2)}
+  .shot{border:5px solid #fff;border-radius:6px;height:220px;display:grid;place-items:center;font-size:4rem;color:#fff;
+    position:relative;overflow:hidden;transition:.4s;cursor:pointer}
+  .shot:hover{transform:scale(1.05) rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,.6)}
+  .shot span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.65);font-size:.9rem;padding:.4rem;text-align:center;letter-spacing:1px;text-transform:uppercase}
+  .g1{background:linear-gradient(135deg,#3b6aa0,#1a2a45)}
+  .g2{background:linear-gradient(135deg,#2a2a2a,#6b7280)}
+  .g3{background:linear-gradient(135deg,#b3261e,#4a0f0b)}
+  .g4{background:linear-gradient(135deg,#ff9a1f,#7a2e00)}
+  .g5{background:linear-gradient(135deg,#1fa8ff,#0a2a6b)}
+  .g6{background:linear-gradient(135deg,#4b5563,#111827)}
+
+  /* Stats */
+  .stat h2{font-family:'Teko',sans-serif;font-size:3.5rem;color:var(--orange);margin:0}
+  .stat{text-align:center;border-bottom:3px solid var(--orange);padding-bottom:.6rem}
+
+  /* Contact */
+  .contact-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,154,31,.4);border-radius:14px;padding:2rem;height:100%}
+  .contact-box i{color:var(--orange);font-size:1.3rem;margin-right:.6rem}
+  .form-control{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:4px}
+  .form-control:focus{background:rgba(255,255,255,.12);color:#fff;border-color:var(--orange);box-shadow:0 0 0 .2rem rgba(255,154,31,.25)}
+  .form-control::placeholder{color:#9aa3c7}
+  .logo-badge{display:inline-block;background:linear-gradient(90deg,#1b2dd1,#ffbe1f);font-style:italic;font-weight:700;
+    padding:.2rem 1rem;transform:skewX(-12deg);border-radius:3px}
+  footer{border-top:2px solid var(--orange);background:#03061a;padding:25px 0;text-align:center;font-size:.9rem;color:#b8c0e6}
+
+  .reveal{opacity:0;transform:translateY(50px) rotateX(15deg);transition:all .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><span class="orange">CAR</span>MODIFY</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-lg-3"><a class="btn btn-fire btn-sm" href="#contact">Book Now</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="home">
+  <span class="spark" style="left:6%;bottom:55%;animation-delay:0s"></span>
+  <span class="spark" style="left:12%;bottom:60%;animation-delay:1s"></span>
+  <span class="spark" style="left:90%;bottom:58%;animation-delay:.5s;background:var(--blue);box-shadow:0 0 10px 3px var(--blue)"></span>
+  <span class="spark" style="left:84%;bottom:62%;animation-delay:2s;background:var(--blue);box-shadow:0 0 10px 3px var(--blue)"></span>
+  <span class="spark" style="left:20%;bottom:50%;animation-delay:2.5s"></span>
+  <span class="spark" style="left:75%;bottom:52%;animation-delay:1.5s;background:var(--blue);box-shadow:0 0 10px 3px var(--blue)"></span>
+
+  <div class="container">
+    <div class="car-wrap" id="carWrap">
+      <!-- Flame (left) and ice (right) sports car -->
+      <svg class="car-svg" id="car" viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="body" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4a1c"/><stop offset=".35" stop-color="#1a1a22"/>
+            <stop offset=".65" stop-color="#14141c"/><stop offset="1" stop-color="#1fa8ff"/>
+          </linearGradient>
+        </defs>
+        <path d="M40 190 Q60 130 150 115 L260 70 Q360 40 480 55 L600 85 Q700 100 760 150 L775 190 V215 H40Z" fill="url(#body)" stroke="#444" stroke-width="2"/>
+        <path d="M270 80 Q370 52 470 64 L560 95 H255Z" fill="#0a0e1a"/>
+        <path d="M280 88 Q370 66 455 74 L520 94 H270Z" fill="#26324f" opacity=".7"/>
+        <path d="M60 175 Q90 120 120 150 Q110 100 150 140 Q160 90 185 150" fill="none" stroke="#ff9a1f" stroke-width="5" stroke-linecap="round"/>
+        <path d="M50 195 Q80 150 110 180 Q120 140 150 175" fill="none" stroke="#ff4a1c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M640 150 Q670 110 690 150 Q710 115 730 160" fill="none" stroke="#1fa8ff" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="110" cy="148" rx="30" ry="8" fill="#ffd27a"/>
+        <circle cx="200" cy="218" r="48" fill="#0b0b10"/><circle cx="200" cy="218" r="30" fill="#c27a2c"/><circle cx="200" cy="218" r="9" fill="#0b0b10"/>
+        <circle cx="620" cy="218" r="48" fill="#0b0b10"/><circle cx="620" cy="218" r="30" fill="#2aa9ff"/><circle cx="620" cy="218" r="9" fill="#0b0b10"/>
+        <ellipse cx="410" cy="268" rx="340" ry="8" fill="rgba(255,120,30,.25)"/>
+      </svg>
+      <div class="reflection"></div>
+    </div>
+    <h1 class="title reveal"><span class="car">CAR</span><span class="mod">MODIFY</span></h1>
+    <div class="lines"></div>
+    <p class="tagline">Custom Rides &bull; Performance &bull; Style</p>
+    <div class="text-center pb-5"><a href="#services" class="btn btn-fire btn-lg">Our Services</a></div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <h2 class="sec-head mb-5 reveal">Our Services:</h2>
+    <div class="row g-4 tilt-wrap">
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-palette-fill"></i><h5>Car Wrap</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-car-front-fill"></i><h5>Body Kit</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-speaker-fill"></i><h5>Audio Setup</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-circle-square"></i><h5>Alloy Wheels</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-arrows-vertical"></i><h5>Air Suspension</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-gear-wide-connected"></i><h5>Car Modification</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-brush-fill"></i><h5>Denting &amp; Painting</h5></div></div>
+      <div class="col-6 col-md-4 col-lg-3 reveal"><div class="svc"><i class="bi bi-badge-ad-fill"></i><h5>Leather Seat Cover</h5></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="pt-0">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-md-3 reveal"><div class="stat"><h2 data-count="500" data-suffix="+">0</h2>Cars Modified</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat"><h2 data-count="350" data-suffix="+">0</h2>Happy Clients</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat"><h2 data-count="8" data-suffix="+">0</h2>Services</div></div>
+      <div class="col-6 col-md-3 reveal"><div class="stat"><h2 data-count="10" data-suffix="+">0</h2>Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <h2 class="sec-head mb-5 reveal">Our Work</h2>
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="shot g1"><i class="bi bi-gear-fill"></i><span>Engine Tuning</span></div></div>
+      <div class="col-md-4 reveal"><div class="shot g2"><i class="bi bi-music-note-beamed"></i><span>Audio Setup</span></div></div>
+      <div class="col-md-4 reveal"><div class="shot g3"><i class="bi bi-circle"></i><span>Alloy Wheels</span></div></div>
+      <div class="col-md-4 reveal"><div class="shot g4"><i class="bi bi-palette"></i><span>Custom Wrap</span></div></div>
+      <div class="col-md-4 reveal"><div class="shot g5"><i class="bi bi-lightning-charge-fill"></i><span>Performance Kit</span></div></div>
+      <div class="col-md-4 reveal"><div class="shot g6"><i class="bi bi-car-front"></i><span>Leather Interior</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="sec-head mb-5 reveal">Contact Us</h2>
+    <div class="row g-4">
+      <div class="col-lg-5 reveal">
+        <div class="contact-box">
+          <span class="logo-badge mb-3">YOUR LOGO</span>
+          <h4 class="mb-4">YOUR COMPANY NAME</h4>
+          <p><i class="bi bi-geo-alt-fill"></i>LOT 5796 Westport Mainstreet, State Name</p>
+          <p><i class="bi bi-telephone-fill"></i>Careline: 789-456-123</p>
+          <p><i class="bi bi-facebook"></i>FB: Page Name</p>
+          <p class="mb-0"><i class="bi bi-globe2"></i>www.website.com</p>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal">
+        <form onsubmit="event.preventDefault();alert('Thank you! We will contact you soon.');this.reset()">
+          <div class="row g-3">
+            <div class="col-md-6"><input class="form-control form-control-lg" placeholder="Your Name" required></div>
+            <div class="col-md-6"><input class="form-control form-control-lg" placeholder="Phone Number" required></div>
+            <div class="col-12">
+              <select class="form-control form-control-lg">
+                <option class="text-dark">Select a Service</option>
+                <option class="text-dark">Car Wrap</option><option class="text-dark">Body Kit</option>
+                <option class="text-dark">Audio Setup</option><option class="text-dark">Alloy Wheels</option>
+                <option class="text-dark">Air Suspension</option><option class="text-dark">Car Modification</option>
+                <option class="text-dark">Denting &amp; Painting</option><option class="text-dark">Leather Seat Cover</option>
+              </select>
+            </div>
+            <div class="col-12"><textarea class="form-control form-control-lg" rows="4" placeholder="Tell us about your car"></textarea></div>
+            <div class="col-12"><button class="btn btn-fire btn-lg">Book Appointment</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>&copy; <span id="yr"></span> CARMODIFY. All rights reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal + counters
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('show');
+      e.target.querySelectorAll('[data-count]').forEach(n => {
+        if (n.dataset.done) return;
+        n.dataset.done = 1;
+        const end = +n.dataset.count, suf = n.dataset.suffix || '';
+        let cur = 0; const step = Math.max(1, end / 60);
+        const t = setInterval(() => {
+          cur += step;
+          if (cur >= end) { cur = end; clearInterval(t); }
+          n.textContent = Math.floor(cur) + suf;
+        }, 25);
+      });
+    });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    io.observe(el);
+  });
+
+  // 3D tilt on service cards
+  document.querySelectorAll('.svc').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg) scale(1.05)`;
+    });
+    card.addEventListener('mouseleave', () => card.style.transform = '');
+  });
+
+  // 3D car tilt following the mouse
+  const wrap = document.getElementById('carWrap'), car = document.getElementById('car');
+  wrap.addEventListener('mousemove', e => {
+    const r = wrap.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    car.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 8}deg)`;
+  });
+  wrap.addEventListener('mouseleave', () => car.style.transform = '');
+</script>
+</body>
+</html>
