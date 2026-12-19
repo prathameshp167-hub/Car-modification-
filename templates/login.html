@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarWay - Sign In</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--brand:#4a3aff;--ink:#16134a;--muted:#737391;--line:#e6e7ee}
+  body{font-family:'Poppins',sans-serif;background:#ebebf0;min-height:100vh;display:flex;align-items:center;padding:1.5rem 0}
+
+  .card-wrap{background:#fff;border-radius:34px;padding:2rem;box-shadow:0 20px 60px rgba(22,19,74,.08);overflow:hidden}
+
+  /* LEFT IMAGE PANEL */
+  .visual{position:relative;height:100%;min-height:560px;border-radius:26px;overflow:hidden;
+    background:linear-gradient(180deg,#8fb7e6 0%,#c9dcf2 40%,#e8eef7 55%,#9aa2ad 56%,#5d5a58 100%);
+    perspective:1000px}
+  .cloud{position:absolute;background:rgba(255,255,255,.75);border-radius:50px;filter:blur(14px);animation:drift 18s linear infinite}
+  .cloud.c1{width:260px;height:60px;top:10%;left:-20%}
+  .cloud.c2{width:200px;height:50px;top:24%;left:-30%;animation-delay:-8s;animation-duration:24s}
+  .cloud.c3{width:300px;height:70px;top:38%;left:-25%;animation-delay:-14s;animation-duration:30s}
+  @keyframes drift{to{transform:translateX(160vw)}}
+  .skyline{position:absolute;left:0;bottom:46%;display:flex;gap:6px;align-items:flex-end;opacity:.8}
+  .skyline span{width:34px;background:linear-gradient(180deg,#8c93a8,#5f667c);border-radius:2px 2px 0 0}
+  .skyline span:nth-child(1){height:85px}.skyline span:nth-child(2){height:100px}
+  .skyline span:nth-child(3){height:92px}.skyline span:nth-child(4){height:40px;width:24px}
+  .skyline span:nth-child(5){height:30px;width:24px}
+  .road{position:absolute;left:0;right:0;bottom:0;height:46%;
+    background:repeating-linear-gradient(100deg,#6b6663 0 6px,#5a5654 6px 12px)}
+  .road::before{content:"";position:absolute;left:-10%;bottom:-6%;width:130%;height:34px;background:#f3f3f3;
+    transform:rotate(-24deg);transform-origin:left bottom;opacity:.9}
+  .car-box{position:absolute;left:50%;bottom:11%;width:118%;transform:translateX(-50%);transition:transform .2s ease-out;
+    animation:hover 4s ease-in-out infinite}
+  @keyframes hover{0%,100%{translate:0 0}50%{translate:0 -8px}}
+  .car-box svg{width:100%;filter:drop-shadow(0 25px 18px rgba(0,0,0,.45))}
+
+  /* RIGHT FORM */
+  .form-side{max-width:412px;margin:auto;width:100%}
+  .logo{color:var(--brand);font-weight:600;font-size:1.7rem;display:flex;align-items:center;justify-content:center;gap:.5rem}
+  .logo svg{width:52px}
+  h2{color:var(--ink);font-weight:600;text-align:center;margin:1.3rem 0 .3rem;font-size:1.75rem}
+  .sub{text-align:center;color:var(--muted);font-size:.95rem;margin-bottom:2.2rem}
+  label{font-size:.8rem;color:var(--muted);margin-bottom:.4rem}
+  .input-box{position:relative;margin-bottom:1rem}
+  .input-box .form-control{height:48px;border:1px solid var(--line);border-radius:6px;font-size:.95rem;color:var(--ink);padding-right:2.6rem}
+  .input-box .form-control:focus{border-color:var(--brand);box-shadow:0 0 0 .2rem rgba(74,58,255,.15)}
+  .input-box i{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink);cursor:pointer}
+  .form-check-input:checked{background-color:var(--brand);border-color:var(--brand)}
+  .small-link{color:var(--brand);font-size:.82rem;text-decoration:none;font-weight:500}
+  .small-link:hover{text-decoration:underline}
+  .btn-brand{background:var(--brand);color:#fff;height:52px;border-radius:6px;font-weight:500;border:0;width:100%;
+    transition:.3s;box-shadow:0 8px 20px rgba(74,58,255,.3)}
+  .btn-brand:hover{background:#3a2be0;color:#fff;transform:translateY(-3px);box-shadow:0 14px 28px rgba(74,58,255,.4)}
+  .or{display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:.9rem;margin:1.4rem 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .social{display:flex;align-items:center;justify-content:center;gap:.7rem;width:100%;height:56px;background:#fff;
+    border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:.95rem;margin-bottom:1rem;transition:.3s}
+  .social:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(22,19,74,.1);border-color:#d3d5e4}
+  .social i{font-size:1.35rem}
+  .bi-google{background:conic-gradient(from -45deg,#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .reveal{opacity:0;transform:translateY(30px);animation:up .8s forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+  @keyframes up{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card-wrap">
+    <div class="row g-4 align-items-center">
+
+      <!-- LEFT: image panel -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="visual" id="visual">
+          <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+          <div class="skyline"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="road"></div>
+          <div class="car-box" id="car">
+            <!-- Yellow sports car (SVG placeholder) -->
+            <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd83a"/><stop offset="1" stop-color="#e0a000"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 200 Q60 120 150 100 L260 55 Q360 30 450 55 L560 105 Q650 120 680 180 L690 225 H40Z" fill="url(#yel)"/>
+              <path d="M200 100 L270 62 Q350 42 430 62 L520 105Z" fill="#161a24"/>
+              <path d="M225 100 L280 72 Q345 58 410 72 L470 100Z" fill="#364055" opacity=".7"/>
+              <path d="M520 150 H680 V215 H500Z" fill="#e9b000"/>
+              <rect x="560" y="165" width="105" height="42" rx="5" fill="#1b1f27"/>
+              <g stroke="#3a4152" stroke-width="2"><path d="M575 165v42M590 165v42M605 165v42M620 165v42M635 165v42M650 165v42"/></g>
+              <path d="M490 140 L545 140 L555 156 L485 156Z" fill="#fff"/>
+              <circle cx="165" cy="225" r="55" fill="#101218"/><circle cx="165" cy="225" r="36" fill="#cfd4dc"/><circle cx="165" cy="225" r="10" fill="#101218"/>
+              <circle cx="480" cy="228" r="58" fill="#101218"/><circle cx="480" cy="228" r="38" fill="#cfd4dc"/><circle cx="480" cy="228" r="11" fill="#101218"/>
+              <ellipse cx="360" cy="290" rx="300" ry="8" fill="rgba(0,0,0,.3)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: form -->
+      <div class="col-lg-6 py-4">
+        <div class="form-side">
+          <div class="logo reveal d1">
+            <svg viewBox="0 0 70 30" fill="#4a3aff" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 8h30q10 0 16 7l4 3H8Q10 12 12 8Z"/>
+              <rect x="0" y="9" width="10" height="2.4" rx="1"/><rect x="2" y="14" width="10" height="2.4" rx="1"/>
+              <circle cx="22" cy="22" r="5"/><circle cx="48" cy="22" r="5"/>
+            </svg>
+            CarWay
+          </div>
+          <h2 class="reveal d2">Sign In to your account</h2>
+          <p class="sub reveal d2">Enter your details to proceed further</p>
+
+          <form class="reveal d3" onsubmit="event.preventDefault();alert('Signed in successfully!')">
+            <label>Email</label>
+            <div class="input-box">
+              <input type="email" class="form-control" value="debra.holt@example.com" required>
+              <i class="bi bi-envelope"></i>
+            </div>
+
+            <label>Your password</label>
+            <div class="input-box">
+              <input type="password" id="pw" class="form-control" value="werty@1234" required>
+              <i class="bi bi-eye" id="eye"></i>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="rem" checked>
+                <label class="form-check-label text-dark" for="rem" style="font-size:.85rem;font-weight:500">Remember me</label>
+              </div>
+              <a href="#" class="small-link">Recover Password</a>
+            </div>
+
+            <button class="btn btn-brand">Sign In</button>
+          </form>
+
+          <div class="or reveal d4">Or</div>
+
+          <div class="reveal d5">
+            <button class="social"><i class="bi bi-google"></i> Sign Up with Google</button>
+            <button class="social"><i class="bi bi-facebook" style="color:#1877f2"></i> Sign Up with Facebook</button>
+            <button class="social"><i class="bi bi-twitter" style="color:#1da1f2"></i> Sign Up with Twitter</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Show / hide password
+  const pw = document.getElementById('pw'), eye = document.getElementById('eye');
+  eye.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
+  });
+
+  // 3D car tilt following the mouse
+  const visual = document.getElementById('visual'), car = document.getElementById('car');
+  visual.addEventListener('mousemove', e => {
+    const r = visual.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    car.style.transform = `translateX(-50%) rotateY(${x * 14}deg)`;
+  });
+  visual.addEventListener('mouseleave', () => car.style.transform = 'translateX(-50%)');
+</script>
+</body>
+</html>
